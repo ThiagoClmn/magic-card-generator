@@ -1,0 +1,494 @@
+/* ===== Carta (375 × 523 px, proporção 63 × 88 mm) ===== */
+
+.mtg-card {
+  position: relative;
+  width: 375px;
+  height: 523px;
+  box-sizing: border-box;
+  padding: 13px 13px 0;
+  display: flex;
+  flex-direction: column;
+  background: #0e0d0f;
+  border-radius: 18px;
+  font-family: var(--font-body, 'EB Garamond', Georgia, serif);
+  font-weight: var(--body-weight, 400);
+  color: #151413;
+  user-select: none;
+  -webkit-user-select: none;
+  text-align: left;
+}
+
+.mtg-card *,
+.mtg-card *::before,
+.mtg-card *::after {
+  box-sizing: border-box;
+}
+
+.mtg-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 7px 9px;
+  border-radius: 10px 10px 6px 6px;
+  background: var(--frame-bg);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.5),
+    inset 0 0 14px rgba(0, 0, 0, 0.35);
+}
+
+/* Faixas de nome e tipo */
+.mtg-bar {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  height: 31px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 7px 0 10px;
+  background: var(--bar-bg);
+  border: 1.5px solid rgba(0, 0, 0, 0.7);
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    0 2px 3px rgba(0, 0, 0, 0.45);
+}
+
+.mtg-name,
+.mtg-type {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-title, 'Cinzel', Georgia, serif);
+  font-weight: var(--title-weight, 700);
+  line-height: 1.1;
+  padding-top: 1px;
+  color: #141312;
+}
+
+.mtg-name {
+  font-size: 18px;
+  letter-spacing: 0.01em;
+}
+
+.mtg-type {
+  font-size: 14.5px;
+  font-weight: var(--type-weight, 600);
+}
+
+.mtg-cost {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  font-size: 17px;
+  padding-bottom: 1px;
+}
+
+/* Arte */
+.mtg-art {
+  position: relative;
+  flex: none;
+  height: 232px;
+  margin: 0 7px;
+  overflow: hidden;
+  background: #26252b;
+  border: 2px solid #121113;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
+  touch-action: none;
+}
+
+.mtg-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.mtg-art-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.08), transparent 70%),
+    repeating-linear-gradient(135deg, #2b2a31 0 10px, #25242a 10px 20px);
+}
+
+.mtg-art-hint {
+  font-family: var(--font-body, 'EB Garamond', Georgia, serif);
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.mtg-art.is-interactive {
+  cursor: grab;
+}
+
+.mtg-art-empty.is-interactive {
+  cursor: pointer;
+}
+
+.mtg-art.is-dragging {
+  cursor: grabbing;
+}
+
+.mtg-art.is-drop {
+  outline: 3px dashed #f0b65a;
+  outline-offset: -6px;
+}
+
+/* Caixa de texto */
+.mtg-textbox {
+  flex: 1;
+  min-height: 0;
+  margin: 0 7px;
+  padding: 7px 11px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--box-bg);
+  border: 1.5px solid rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.12);
+}
+
+.mtg-textbox.has-pt {
+  padding-bottom: 14px;
+}
+
+.mtg-textbox-inner {
+  font-size: 15.5px;
+  line-height: 1.2;
+}
+
+.mtg-rules p {
+  margin: 0 0 0.32em;
+}
+
+.mtg-rules p:last-child {
+  margin-bottom: 0;
+}
+
+.mtg-reminder {
+  font-style: italic;
+}
+
+.mtg-divider {
+  height: 1px;
+  margin: 0.4em 8%;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.45), transparent);
+}
+
+.mtg-flavor {
+  font-style: italic;
+  white-space: pre-line;
+}
+
+/* Poder / Resistência */
+.mtg-pt {
+  position: absolute;
+  z-index: 3;
+  right: 9px;
+  bottom: -15px;
+  min-width: 66px;
+  height: 30px;
+  padding: 1px 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-title, 'Cinzel', Georgia, serif);
+  font-weight: var(--title-weight, 700);
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  color: #141312;
+  background: var(--bar-bg);
+  border: 1.5px solid rgba(0, 0, 0, 0.75);
+  border-radius: 7px;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+/* Rodapé */
+.mtg-footer {
+  flex: none;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  padding: 2px 6px 0;
+  font-family: var(--font-body, 'EB Garamond', Georgia, serif);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: #e9e4da;
+}
+
+.mtg-credit {
+  max-width: 245px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Gema de raridade (losango) */
+.mtg-gem {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin-right: 3px;
+  transform: rotate(45deg);
+  border: 1.5px solid #111;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.mtg-gem-common {
+  background: linear-gradient(135deg, #4a4a4a, #111);
+}
+
+.mtg-gem-uncommon {
+  background: linear-gradient(135deg, #eef4f7, #7e939d 50%, #d8e3e9);
+}
+
+.mtg-gem-rare {
+  background: linear-gradient(135deg, #fbe7a6, #b5862a 50%, #f2d887);
+}
+
+.mtg-gem-mythic {
+  background: linear-gradient(135deg, #ffbf7a, #cf3c18 50%, #ffd27f);
+}
+
+/* ===== Símbolos de mana ===== */
+
+.mana {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  margin: 0 0.04em;
+  border-radius: 50%;
+  vertical-align: -0.14em;
+  line-height: 1;
+  overflow: hidden;
+  flex: none;
+}
+
+.mana-cost {
+  margin: 0;
+  box-shadow: -1px 1.5px 0 #111;
+}
+
+.mana-label {
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  font-style: normal;
+  transform: translateY(0.04em);
+}
+
+.mana-icon {
+  width: 72%;
+  height: 72%;
+}
+
+.mana-hy {
+  position: absolute;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 0.46em;
+  line-height: 1;
+}
+
+.mana-hy-a {
+  top: 9%;
+  left: 15%;
+}
+
+.mana-hy-b {
+  bottom: 7%;
+  right: 15%;
+}
+
+/* Símbolo com imagem enviada pelo usuário */
+.mana-custom {
+  border-radius: 0;
+  overflow: visible;
+  background: center / contain no-repeat;
+}
+
+.mana-custom.mana-cost {
+  box-shadow: none;
+  filter: drop-shadow(-1px 1.5px 0 rgba(0, 0, 0, 0.85));
+}
+
+/* ===== Estilo: Moderno ===== */
+
+.mtg-style-modern {
+  padding: 11px 11px 0;
+  border-radius: 16px;
+}
+
+.mtg-style-modern .mtg-frame {
+  gap: 0;
+  padding: 5px 5px 8px;
+  border-radius: 5px;
+  box-shadow: none;
+}
+
+.mtg-style-modern .mtg-bar {
+  height: 30px;
+  border: 0;
+  border-radius: 3px;
+  box-shadow: inset 3px 0 0 var(--pin-solid);
+}
+
+.mtg-style-modern .mtg-art {
+  height: 240px;
+  margin: 5px 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.mtg-style-modern .mtg-textbox {
+  margin: 5px 0 0;
+  border: 0;
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+.mtg-style-modern .mtg-pt {
+  right: 6px;
+  min-width: 60px;
+  color: #f4f1ea;
+  background: #131214;
+  border: 2px solid var(--pin-solid);
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.mtg-style-modern .mtg-gem {
+  border-radius: 1px;
+}
+
+/* ===== Estilo: Pergaminho ===== */
+
+.mtg-style-parchment {
+  padding: 15px 15px 0;
+  border-radius: 14px;
+  background: #1b1510;
+}
+
+.mtg-style-parchment .mtg-frame {
+  gap: 5px;
+  padding: 8px 9px 10px;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.55),
+    inset 0 0 24px rgba(0, 0, 0, 0.55);
+}
+
+.mtg-style-parchment .mtg-bar,
+.mtg-style-parchment .mtg-pt {
+  border-radius: 1px;
+  background:
+    linear-gradient(180deg, rgba(246, 236, 210, 0.72), rgba(222, 202, 160, 0.72)),
+    var(--bar-bg);
+  border: 1px solid #3b2b1b;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 252, 240, 0.4),
+    inset 0 0 0 3px rgba(80, 55, 25, 0.35),
+    0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.mtg-style-parchment .mtg-bar {
+  height: 28px;
+}
+
+.mtg-style-parchment .mtg-art {
+  height: 226px;
+  margin: 0 10px;
+  border: 3px solid;
+  border-color: #17110b #5c4831 #5c4831 #17110b;
+  box-shadow: none;
+}
+
+.mtg-style-parchment .mtg-textbox {
+  margin: 0 4px;
+  border-radius: 2px;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 251, 238, 0.82), rgba(226, 206, 166, 0.88)),
+    var(--box-bg);
+  border: 1px solid #3b2b1b;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 252, 240, 0.35),
+    inset 0 0 20px rgba(120, 80, 30, 0.35);
+}
+
+.mtg-style-parchment .mtg-footer {
+  color: #d8c8a6;
+}
+
+/* ===== Estilo: Arte total ===== */
+
+.mtg-style-fullart .mtg-frame {
+  background: #1d1c22;
+  isolation: isolate;
+}
+
+.mtg-style-fullart .mtg-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+  box-shadow: none;
+}
+
+.mtg-style-fullart .mtg-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25), transparent 18%, transparent 55%, rgba(0, 0, 0, 0.45));
+}
+
+.mtg-style-fullart .mtg-art-empty {
+  align-items: flex-start;
+  padding-top: 120px;
+}
+
+.mtg-style-fullart .mtg-type-bar {
+  margin-top: auto;
+}
+
+.mtg-style-fullart .mtg-bar {
+  border-color: rgba(0, 0, 0, 0.75);
+}
+
+.mtg-style-fullart .mtg-textbox {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 150px;
+  background: none;
+  border-color: rgba(0, 0, 0, 0.55);
+}
+
+.mtg-style-fullart .mtg-textbox::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--box-bg);
+  opacity: 0.86;
+}
